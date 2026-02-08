@@ -1,6 +1,8 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const { LearningPathIntegration } = require('./personalized_learning_path');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
 app.use(bodyParser.json());
@@ -27,6 +29,19 @@ const database = {
 
 const learningPathIntegration = new LearningPathIntegration(api, database);
 
+// Load workout plan
+const workoutPlanPath = path.join(__dirname, '90_day_workout_plan.json');
+let workoutPlan = null;
+
+fs.readFile(workoutPlanPath, 'utf8', (err, data) => {
+  if (err) {
+    console.error('Error loading workout plan:', err);
+  } else {
+    workoutPlan = JSON.parse(data);
+    console.log('Workout plan loaded successfully.');
+  }
+});
+
 app.post('/signup', async (req, res) => {
   const { userId } = req.body;
   try {
@@ -34,6 +49,14 @@ app.post('/signup', async (req, res) => {
     res.status(200).send('User signup processed and learning path created.');
   } catch (error) {
     res.status(500).send(error.message);
+  }
+});
+
+app.get('/workout-plan', (req, res) => {
+  if (workoutPlan) {
+    res.status(200).json(workoutPlan);
+  } else {
+    res.status(500).send('Workout plan not available.');
   }
 });
 
