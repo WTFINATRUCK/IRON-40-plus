@@ -1,29 +1,9 @@
 {
-  "weeks": [
-    {
-      "week": 1,
-      "days": [
-        { "day": 1, "workout": "Full Body Workout", "exercises": ["Push-ups", "Squats", "Lunges", "Plank"], "duration": "45 minutes" },
-        { "day": 2, "workout": "Cardio and Core", "exercises": ["Jogging", "Bicycle Crunches", "Mountain Climbers", "Russian Twists"], "duration": "30 minutes" },
-        { "day": 3, "workout": "Upper Body Strength", "exercises": ["Pull-ups", "Tricep Dips", "Bicep Curls", "Shoulder Press"], "duration": "45 minutes" },
-        { "day": 4, "workout": "Yoga and Flexibility", "exercises": ["Sun Salutations", "Standing Forward Bend", "Triangle Pose", "Child's Pose"], "duration": "30 minutes" },
-        { "day": 5, "workout": "Lower Body Strength", "exercises": ["Deadlifts", "Leg Press", "Calf Raises", "Leg Curl"], "duration": "45 minutes" },
-        { "day": 6, "workout": "Rest and Recovery", "remarks": "Light walking or stretching" },
-        { "day": 7, "workout": "Active Recovery", "exercises": ["Swimming", "Cycling", "Brisk Walking"], "duration": "30 minutes" }
-      ]
-    },
-    {
-      "week": 2,
-      "days": [
-        { "day": 1, "workout": "Full Body Workout", "exercises": ["Burpees", "Squats", "Push-ups", "Plank"], "duration": "45 minutes" },
-        { "day": 2, "workout": "HIIT Cardio", "exercises": ["Jumping Jacks", "High Knees", "Butt Kicks", "Burpees"], "duration": "30 minutes" },
-        { "day": 3, "workout": "Core Stability", "exercises": ["Plank", "Side Plank", "Russian Twists", "Flutter Kicks"], "duration": "45 minutes" },
-        { "day": 4, "workout": "Pilates", "exercises": ["Pilates Hundred", "Leg Circles", "Roll-Up", "Bridge"], "duration": "30 minutes" },
-        { "day": 5, "workout": "Back Strength", "exercises": ["Pull-ups", "Bent-over Rows", "Lat Pulldowns", "Deadlifts"], "duration": "45 minutes" },
-        { "day": 6, "workout": "Rest and Recovery", "remarks": "Light yoga or meditation" },
-        { "day": 7, "workout": "Mobility Drills", "exercises": ["Arm Circles", "Leg Swings", "Torso Twists"], "duration": "30 minutes" }
-      ]
-    }
-    // Continue similarly for the remaining weeks
-  ]
+    "plan": [
+        { "day": 1, "activity": "Core Stability Exercises" },
+        { "day": 2, "activity": "Light Cardio and Stretching" },
+        { "day": 3, "activity": "Resistance Training - Upper Body" },
+        // Continue listing all days here
+        { "day": 90, "activity": "Challenge: Full Body Workout" }
+    ]
 }
