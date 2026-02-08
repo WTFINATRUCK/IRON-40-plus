@@ -37,21 +37,31 @@
         <div class="flex items-center gap-4">
             <div
                 class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                <svg class="w-6 h-6 text-white animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg id="status-spinner" class="w-6 h-6 text-white animate-spin" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
             </div>
             <div>
                 <h1 class="text-xl font-black tracking-tight glow-text uppercase">Live Build Stream</h1>
-                <p class="text-[10px] text-indigo-400 font-bold uppercase tracking-[0.2em]">Autonomous Extraction in
-                    Progress</p>
+                <p class="text-[10px] text-indigo-400 font-bold uppercase tracking-[0.2em]">Autonomous Prototype
+                    Extraction</p>
             </div>
         </div>
-        <div id="app-ready-btn" class="hidden animate-bounce">
-            <button onclick="window.location.href='/sandbox/index.html'"
-                class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-full font-black text-xs shadow-lg shadow-emerald-500/20 transition-all uppercase tracking-widest">
-                Launch Application 🚀
+        <div class="flex gap-3">
+            <div id="app-ready-btn" class="hidden">
+                <button onclick="window.open('/sandbox/index.html', '_blank')"
+                    class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-full font-black text-xs shadow-lg shadow-emerald-500/20 transition-all uppercase tracking-widest flex items-center gap-2">
+                    Open Local Preview 🚀
+                </button>
+            </div>
+            <button onclick="window.location.reload()"
+                class="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-all border border-white/5">
+                <svg class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581" />
+                </svg>
             </button>
         </div>
     </div>
@@ -63,11 +73,10 @@
                 <div class="w-2 h-2 rounded-full bg-rose-500"></div>
                 <div class="w-2 h-2 rounded-full bg-amber-500"></div>
                 <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
-                <span class="text-[10px] font-bold text-gray-500 ml-2 uppercase tracking-widest">System
-                    Executions</span>
+                <span class="text-[10px] font-bold text-gray-500 ml-2 uppercase tracking-widest">System Output</span>
             </div>
             <div id="terminal" class="flex-1 overflow-y-auto space-y-3 code-font text-sm scroll-hide">
-                <div class="text-indigo-400 opacity-60 italic">// Waiting for JARVIS to initiate payload...</div>
+                <div class="text-indigo-400 opacity-60 italic">// Initializing JARVIS Sandbox...</div>
             </div>
         </div>
 
@@ -94,6 +103,7 @@
         const terminal = document.getElementById('terminal');
         const thoughts = document.getElementById('thoughts');
         const appBtn = document.getElementById('app-ready-btn');
+        const spinner = document.getElementById('status-spinner');
 
         function addTerminalLine(msg, type = 'info') {
             const div = document.createElement('div');
@@ -126,9 +136,10 @@
                 const res = await fetch('/sandbox/index.html', { method: 'HEAD' });
                 if (res.status === 200) {
                     appBtn.classList.remove('hidden');
+                    appBtn.classList.add('animate-reveal');
                 }
             } catch (e) { }
-            setTimeout(checkAppReady, 3000);
+            setTimeout(checkAppReady, 5000);
         }
 
         const socket = new WebSocket(`ws://${window.location.hostname}:3000/ws`);
@@ -159,10 +170,28 @@
 
         socket.onclose = () => {
             addTerminalLine('⚠️ LINK SEVERED: CONNECTION TERMINATED', 'error');
+            spinner.classList.remove('animate-spin');
         };
 
         checkAppReady();
     </script>
+    <style>
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-reveal {
+            animation: reveal 0.5s ease-out forwards;
+        }
+    </style>
 </body>
 
 </html>
