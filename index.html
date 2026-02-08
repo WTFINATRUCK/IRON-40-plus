@@ -13,6 +13,7 @@
         :root {
             --primary: #6366f1;
             --bg: #050508;
+            --silk: #10b981;
         }
 
         body {
@@ -30,188 +31,278 @@
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 2rem;
         }
 
-        .glow-blue {
-            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+        .silk-border {
+            border-color: var(--silk);
         }
 
         .gradient-text {
             background: linear-gradient(135deg, #fff 0%, #6366f1 100%);
             -webkit-background-clip: text;
             background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-fill-color: transparent;
         }
 
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
+        #modal-overlay,
+        #readiness-overlay {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
         }
 
-        @keyframes float {
+        .intensity-tag {
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
 
-            0%,
-            100% {
-                transform: translateY(0);
-            }
+        .tag-low {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
 
-            50% {
-                transform: translateY(-10px);
-            }
+        .tag-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .slider-custom {
+            accent-color: var(--primary);
+            width: 100%;
         }
     </style>
 </head>
 
-<body class="min-h-screen">
+<body class="min-h-screen pb-24">
     <!-- Navbar -->
-    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+    <nav class="flex items-center justify-between px-6 py-6 max-w-7xl mx-auto">
         <div class="flex items-center gap-2">
-            <div
-                class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/20">
-                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg">
+                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
                         d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
             </div>
-            <span class="heading-font text-2xl font-black tracking-tighter">IRON 40+</span>
+            <span class="heading-font text-xl font-black tracking-tighter">IRON 40+</span>
         </div>
-        <div class="flex gap-4">
-            <button class="px-6 py-2 rounded-full font-bold text-sm bg-white/5 hover:bg-white/10 transition-all">Sign
-                In</button>
-            <button
-                class="px-6 py-2 rounded-full font-bold text-sm bg-indigo-600 hover:bg-indigo-700 shadow-xl shadow-indigo-600/20 transition-all">Start
-                Free</button>
+        <div id="readiness-pill"
+            class="text-[10px] bg-white/5 border border-white/10 px-3 py-1.5 rounded-full font-bold flex items-center gap-2 cursor-pointer hover:bg-white/10"
+            onclick="showReadinessCheck()">
+            <span id="readiness-indicator" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Readiness: <span id="readiness-score text">Calculating...</span>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="max-w-7xl mx-auto px-8 pt-20 pb-32 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div>
-            <div
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-8">
-                <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-                <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">Built for Longevity</span>
-            </div>
-            <h1 class="heading-font text-6xl lg:text-8xl font-black mb-8 leading-[0.9] gradient-text">FOR THE MAN<br>WHO
-                REFUSES<br>TO SLOW DOWN.</h1>
-            <p class="text-xl text-gray-400 leading-relaxed mb-10 max-w-lg">
-                High-performance bodyweight training designed for men 40+. Protect your joints, build lean muscle, and
-                reclaim your prime.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4">
-                <button id="upgrade-btn"
-                    class="px-10 py-5 bg-indigo-600 rounded-2xl font-black text-lg shadow-2xl shadow-indigo-600/40 hover:scale-105 active:scale-95 transition-all uppercase tracking-tighter">
-                    Unlock Premium Access 🚀
+    <!-- Main App View -->
+    <main class="max-w-xl mx-auto px-6 pt-5">
+        <header class="mb-10">
+            <div class="flex items-center justify-between mb-2">
+                <h1 class="text-4xl font-black heading-font">Day 1: Foundation</h1>
+                <button onclick="toggleJointMode()" id="joint-mode-btn"
+                    class="text-[10px] font-black border border-white/20 px-4 py-2 rounded-xl hover:bg-white/5 transition-all">
+                    JOINT STIFF?
                 </button>
-                <div class="flex items-center gap-4 px-6 py-4 glass-card">
-                    <div class="flex -space-x-3">
-                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
-                            class="w-10 h-10 rounded-full border-2 border-[#050508]" />
-                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Max"
-                            class="w-10 h-10 rounded-full border-2 border-[#050508]" />
-                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jack"
-                            class="w-10 h-10 rounded-full border-2 border-[#050508]" />
-                    </div>
-                    <span class="text-sm font-bold text-gray-400">Join 1,200+ Men over 40</span>
-                </div>
             </div>
-        </div>
+            <p id="phase-desc" class="text-gray-500 font-bold uppercase tracking-widest text-[10px]">Current Phase:
+                Phase 1 • Joint Stabilization</p>
+        </header>
 
-        <!-- Mockup Visual -->
-        <div class="relative">
-            <div class="absolute -inset-4 bg-indigo-500/20 blur-[100px] rounded-full"></div>
-            <div class="glass-card p-4 relative animate-float glow-blue">
-                <div
-                    class="aspect-[9/16] bg-[#0a0a0f] rounded-[1.5rem] overflow-hidden relative border border-white/10">
-                    <!-- App Inner Mockup -->
-                    <div class="p-6">
-                        <div class="flex items-center justify-between mb-8">
-                            <span class="text-xs font-black text-gray-500 uppercase tracking-widest">Daily
-                                Routine</span>
-                            <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
-                                <div
-                                    class="w-4 h-4 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin">
-                                </div>
-                            </div>
-                        </div>
-                        <h3 class="text-3xl font-black mb-2">Back & Core</h3>
-                        <p class="text-xs text-indigo-400 font-bold mb-8">Joint-Protect Mode: ACTIVE</p>
+        <!-- Dynamic Workout Section -->
+        <section id="workout-list" class="space-y-4 mb-12">
+            <!-- Exercises will be injected here -->
+        </section>
 
-                        <div class="space-y-4">
-                            <div
-                                class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center">
-                                        🔥</div>
-                                    <div>
-                                        <p class="text-sm font-bold">Pushups (Strict)</p>
-                                        <p class="text-[10px] text-gray-500">4 sets x 15 reps</p>
-                                    </div>
-                                </div>
-                                <div class="w-6 h-6 rounded-full border-2 border-indigo-500"></div>
-                            </div>
-                            <div
-                                class="p-4 bg-white/5 rounded-2xl border border-white/5 flex items-center justify-between">
-                                <div class="flex items-center gap-4">
-                                    <div
-                                        class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
-                                        🌱</div>
-                                    <div>
-                                        <p class="text-sm font-bold">Plank Stability</p>
-                                        <p class="text-[10px] text-gray-500">3 sets x 60 secs</p>
-                                    </div>
-                                </div>
-                                <div
-                                    class="w-6 h-6 rounded-full border-2 border-emerald-500 flex items-center justify-center">
-                                    <div class="w-3 h-3 bg-emerald-500 rounded-full"></div>
-                                </div>
-                            </div>
-                        </div>
+        <button onclick="workoutFinished()"
+            class="w-full py-5 bg-indigo-600 rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl shadow-indigo-600/20 active:scale-95 transition-all">
+            Complete Workout
+        </button>
+
+        <!-- Locked Sections -->
+        <div class="mt-12 space-y-6 opacity-30 pointer-events-none">
+            <h3 class="text-xs font-black text-gray-400 uppercase tracking-widest">Premium Insights</h3>
+            <div class="glass-card p-6 rounded-[2rem] border border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-xl">🥗</div>
+                    <div>
+                        <p class="font-bold">Meal Plan: Anti-Inflammatory</p>
+                        <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Locked</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Features -->
-    <section class="max-w-7xl mx-auto px-8 py-32 border-t border-white/5">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div class="group">
-                <div
-                    class="w-16 h-16 bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-indigo-600 transition-all duration-500">
-                    🦴
-                </div>
-                <h4 class="text-xl font-bold mb-4">Joint-Safe Workouts</h4>
-                <p class="text-gray-500 text-sm leading-relaxed">No heavy weights. No risky movements. Just functional
-                    strength that builds as you age.</p>
-            </div>
-            <div class="group">
-                <div
-                    class="w-16 h-16 bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-indigo-600 transition-all duration-500">
-                    💳
-                </div>
-                <h4 class="text-xl font-bold mb-4">One-Off Upgrades</h4>
-                <p class="text-gray-500 text-sm leading-relaxed">Unlock specialized 12-week programs via Stripe. No
-                    hidden subscriptions, just results.</p>
-            </div>
-            <div class="group">
-                <div
-                    class="w-16 h-16 bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-indigo-600 transition-all duration-500">
-                    📊
-                </div>
-                <h4 class="text-xl font-bold mb-4">Daily Tracking</h4>
-                <p class="text-gray-500 text-sm leading-relaxed">Visualize your consistency and strength gains with our
-                    integrated dashboard.</p>
-            </div>
+    <!-- Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 bg-black/80 backdrop-blur-3xl border-t border-white/5 px-8 py-5 flex items-center justify-between z-40 max-w-xl mx-auto rounded-t-[2rem]">
+        <div class="flex flex-col items-center gap-1 text-indigo-500">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            <span class="text-[9px] font-bold uppercase tracking-widest">Coach</span>
         </div>
-    </section>
+        <div onclick="showUpgradeModal()" class="flex flex-col items-center gap-1 text-gray-500">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2m0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span class="text-[9px] font-bold uppercase tracking-widest">Stats</span>
+        </div>
+        <div onclick="showUpgradeModal()" class="flex flex-col items-center gap-1 text-gray-500">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span class="text-[9px] font-bold uppercase tracking-widest">Plans</span>
+        </div>
+    </nav>
 
-    <script src="https://js.stripe.com/v3/"></script>
+    <!-- Readiness Check Modal -->
+    <div id="readiness-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/95">
+        <div class="glass-card w-full max-w-md rounded-[3rem] p-10 border border-white/10 shadow-2xl">
+            <h2 class="text-3xl font-black mb-8 heading-font text-white uppercase italic tracking-tighter">Morning CNS
+                Briefing</h2>
+            <div class="space-y-8 mb-10">
+                <div class="space-y-4">
+                    <div class="flex justify-between text-[10px] font-black uppercase text-gray-500 tracking-widest">
+                        <span>Sleep Quality</span>
+                        <span id="sleep-val">80%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="80" class="slider-custom"
+                        oninput="updateReadinessUI('sleep', this.value)">
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between text-[10px] font-black uppercase text-gray-500 tracking-widest">
+                        <span>Joint Soreness</span>
+                        <span id="sore-val">20%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="20" class="slider-custom"
+                        oninput="updateReadinessUI('sore', this.value)">
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between text-[10px] font-black uppercase text-gray-500 tracking-widest">
+                        <span>Mental Drive</span>
+                        <span id="drive-val">90%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="90" class="slider-custom"
+                        oninput="updateReadinessUI('drive', this.value)">
+                </div>
+            </div>
+            <button onclick="calculateRealReadiness()"
+                class="w-full py-6 bg-indigo-600 rounded-2.5xl font-extrabold text-lg uppercase tracking-widest shadow-2xl shadow-indigo-600/50 hover:scale-[1.02] active:scale-95 transition-all">
+                Generate Score
+            </button>
+        </div>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/90">
+        <div class="glass-card w-full max-w-md rounded-[3rem] p-10 border border-white/10 relative shadow-2xl">
+            <button onclick="hideUpgradeModal()"
+                class="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-all"><svg
+                    class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg></button>
+            <div class="text-center mb-8">
+                <div
+                    class="w-20 h-20 bg-indigo-600 rounded-[2rem] flex items-center justify-center text-4xl mx-auto mb-6 shadow-2xl shadow-indigo-600/40">
+                    🚀</div>
+                <h2 class="text-4xl font-black mb-2 heading-font text-white">Elite Access</h2>
+                <p class="text-gray-400 font-medium leading-relaxed">Unlock the full 90-day blueprint. Built for your
+                    joint longevity.</p>
+            </div>
+            <button id="stripe-checkout"
+                class="w-full py-6 bg-indigo-600 rounded-2.5xl font-extrabold text-lg uppercase tracking-widest shadow-2xl shadow-indigo-600/50 hover:scale-[1.02] active:scale-95 transition-all">Upgrade
+                for $49</button>
+        </div>
+    </div>
+
     <script>
-        document.getElementById('upgrade-btn').addEventListener('click', function () {
-            alert('💳 STRIPE CHECKOUT BRIDGE: JARVIS will now generate a checkout session for your Premium Plan.');
-            // In the real version, JARVIS will inject the Price ID here
+        const exercises = [
+            { id: 1, name: "Tempo Pushups", detail: "3 sets x 12 reps (3s eccentric)", impact: 6, icon: "💪", silkAlt: { name: "Wall Slides (Shoulder Pack)", detail: "3 sets x 15 reps", icon: "👐" } },
+            { id: 2, name: "Explosive Squat Jumps", detail: "3 sets x 10 reps", impact: 9, icon: "⚡", silkAlt: { name: "Paused Isometric Squat", detail: "3 sets x 45s hold", icon: "🧘" } },
+            { id: 3, name: "Scapular Shrugs", detail: "3 sets x 15 reps", impact: 2, icon: "🦴", silkAlt: null }
+        ];
+
+        let state = { sleep: 80, sore: 20, drive: 90, silkMode: false, score: 0 };
+
+        function updateReadinessUI(key, val) {
+            state[key] = parseInt(val);
+            document.getElementById(`${key}-val`).innerText = `${val}%`;
+        }
+
+        function calculateRealReadiness() {
+            // Real CNS Formula: (Sleep + Drive - Sore) / 2
+            const rawScore = (state.sleep + state.drive - state.sore) / 1.8;
+            state.score = Math.min(100, Math.max(0, Math.round(rawScore)));
+
+            document.getElementById('readiness-overlay').classList.add('hidden');
+            document.getElementById('readiness-score text').innerText = state.score + '%';
+
+            const indicator = document.getElementById('readiness-indicator');
+            if (state.score < 50) {
+                indicator.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
+                if (!state.silkMode) toggleJointMode(); // Force Silk Mode if CNS is fried
+            } else if (state.score < 75) {
+                indicator.className = "w-2 h-2 rounded-full bg-amber-500";
+            } else {
+                indicator.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+            }
+            renderExercises();
+        }
+
+        function renderExercises() {
+            const list = document.getElementById('workout-list');
+            list.innerHTML = '';
+            exercises.forEach(ex => {
+                const current = (state.silkMode && ex.silkAlt) ? ex.silkAlt : ex;
+                const impactTag = state.silkMode ? '<span class="intensity-tag tag-low">Silk-Smooth</span>' : (ex.impact > 7 ? '<span class="intensity-tag tag-high">High Impact</span>' : '<span class="intensity-tag tag-low">Safe</span>');
+                list.innerHTML += `
+                    <div class="glass-card p-5 rounded-[2rem] border transition-all ${state.silkMode && ex.silkAlt ? 'silk-border bg-emerald-500/5' : 'border-white/5'}">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-xl">${current.icon}</div>
+                                <div><div class="flex items-center gap-2"><p class="font-bold text-white">${current.name}</p>${impactTag}</div><p class="text-xs text-gray-500">${current.detail}</p></div>
+                            </div>
+                            <input type="checkbox" class="w-6 h-6 rounded-full bg-transparent border-2 border-indigo-500 checked:bg-indigo-500 appearance-none transition-all cursor-pointer">
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function toggleJointMode() {
+            state.silkMode = !state.silkMode;
+            const btn = document.getElementById('joint-mode-btn');
+            const phase = document.getElementById('phase-desc');
+            if (state.silkMode) {
+                btn.innerHTML = 'JOINT MODE: ACTIVE ✅';
+                btn.classList.add('bg-emerald-500/10', 'border-emerald-500/50', 'text-emerald-400');
+                phase.innerHTML = 'Current Phase: <strong>RECOVERY FLOW (Silk Mode)</strong>';
+            } else {
+                btn.innerHTML = 'JOINT STIFF?';
+                btn.classList.remove('bg-emerald-500/10', 'border-emerald-500/50', 'text-emerald-400');
+                phase.innerText = 'Current Phase: Phase 1 • Joint Stabilization';
+            }
+            renderExercises();
+        }
+
+        function showReadinessCheck() { document.getElementById('readiness-overlay').classList.remove('hidden'); }
+        function showUpgradeModal() { document.getElementById('modal-overlay').classList.replace('hidden', 'flex'); }
+        function hideUpgradeModal() { document.getElementById('modal-overlay').classList.replace('flex', 'hidden'); }
+        function workoutFinished() { alert('🔥 Masterpiece session, Chief. Day 1 complete.'); showUpgradeModal(); }
+
+        document.getElementById('stripe-checkout').addEventListener('click', function () {
+            this.innerHTML = '<span class="animate-pulse">Connecting with Stripe...</span>';
+            // Intentionally simulating the Stripe flow for presentation
+            setTimeout(() => {
+                alert('💳 Simulating Stripe session: Secure checkout interface...');
+                // Here you'd normally redirect to your actual Stripe checkout session
+                this.innerHTML = 'Upgrade for $49';  // Reset button text after mock
+            }, 1200);
         });
+        renderExercises();
     </script>
 </body>
 
