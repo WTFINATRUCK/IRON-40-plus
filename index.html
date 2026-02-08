@@ -4,305 +4,447 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IRON 40+ | Elite Bodyweight Training</title>
+    <title>IRON 40+ | Personnel Performance System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
         rel="stylesheet">
     <style>
         :root {
-            --primary: #6366f1;
-            --bg: #050508;
+            --accent: #6366f1;
+            --bg: #020205;
+            --glass: rgba(255, 255, 255, 0.02);
             --silk: #10b981;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg);
-            color: #e2e8f0;
+            background: var(--bg);
+            color: #ffffff;
             overflow-x: hidden;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
         }
 
         .heading-font {
             font-family: 'Outfit', sans-serif;
         }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
+        .premium-glass {
+            background: var(--glass);
+            backdrop-filter: blur(50px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            box-shadow: 0 15px 40px -10px rgba(99, 102, 241, 0.5);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .nav-fixed {
+            background: rgba(2, 2, 5, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .form-stage {
+            background: #000;
+            border-radius: 4.5rem;
+            overflow: hidden;
+            position: relative;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .silk-border {
-            border-color: var(--silk);
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #fff 0%, #6366f1 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-fill-color: transparent;
-        }
-
-        #modal-overlay,
-        #readiness-overlay {
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(15px);
-        }
-
-        .intensity-tag {
-            font-size: 9px;
-            padding: 2px 8px;
-            border-radius: 99px;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .tag-low {
-            background: rgba(16, 185, 129, 0.1);
-            color: #10b981;
-        }
-
-        .tag-high {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-        }
-
-        .slider-custom {
-            accent-color: var(--primary);
+        .form-img,
+        .form-video {
             width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.05) brightness(0.95);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px;
+            height: 30px;
+            background: #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+            border: none;
         }
     </style>
 </head>
 
-<body class="min-h-screen pb-24">
-    <!-- Navbar -->
-    <nav class="flex items-center justify-between px-6 py-6 max-w-7xl mx-auto">
-        <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg">
-                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
-                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+<body class="min-h-screen">
+    <!-- MASTER HUD -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-[100] px-10 py-12 flex items-center justify-between max-w-xl mx-auto pointer-events-none">
+        <div class="flex items-center gap-5 pointer-events-auto cursor-pointer" onclick="location.reload()">
+            <div class="w-16 h-16 cta-gradient rounded-[1.5rem] flex items-center justify-center shadow-2xl">
+                <svg class="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="3.5">
+                    <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
             </div>
-            <span class="heading-font text-xl font-black tracking-tighter">IRON 40+</span>
+            <div>
+                <span class="heading-font text-4xl font-black tracking-tighter uppercase italic leading-none">IRON
+                    40+</span>
+                <span
+                    class="text-[10px] font-black uppercase tracking-[0.6em] text-indigo-500 opacity-80 mt-1 block">Personnel
+                    Kit</span>
+            </div>
         </div>
-        <div id="readiness-pill"
-            class="text-[10px] bg-white/5 border border-white/10 px-3 py-1.5 rounded-full font-bold flex items-center gap-2 cursor-pointer hover:bg-white/10"
-            onclick="showReadinessCheck()">
-            <span id="readiness-indicator" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Readiness: <span id="readiness-score text">Calculating...</span>
+        <div class="premium-glass px-7 py-5 rounded-[2rem] pointer-events-auto flex items-center gap-4 border-white/5 cursor-pointer"
+            onclick="openReadiness()">
+            <div id="status-dot" class="w-3 h-3 rounded-full bg-slate-800"></div>
+            <span class="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500">CNS: <span id="hud-score"
+                    class="text-white">--%</span></span>
         </div>
     </nav>
 
-    <!-- Main App View -->
-    <main class="max-w-xl mx-auto px-6 pt-5">
-        <header class="mb-10">
-            <div class="flex items-center justify-between mb-2">
-                <h1 class="text-4xl font-black heading-font">Day 1: Foundation</h1>
-                <button onclick="toggleJointMode()" id="joint-mode-btn"
-                    class="text-[10px] font-black border border-white/20 px-4 py-2 rounded-xl hover:bg-white/5 transition-all">
-                    JOINT STIFF?
-                </button>
-            </div>
-            <p id="phase-desc" class="text-gray-500 font-bold uppercase tracking-widest text-[10px]">Current Phase:
-                Phase 1 • Joint Stabilization</p>
-        </header>
+    <!-- INTERFACE -->
+    <main class="max-w-xl mx-auto px-10 pt-44 pb-56">
 
-        <!-- Dynamic Workout Section -->
-        <section id="workout-list" class="space-y-4 mb-12">
-            <!-- Exercises will be injected here -->
+        <!-- Tab 1: Base -->
+        <section id="view-coach" class="space-y-20">
+            <header class="relative px-2">
+                <div class="flex justify-between items-end mb-6">
+                    <h2
+                        class="text-7xl font-black heading-font italic uppercase leading-none tracking-tighter text-glow italic">
+                        BASE</h2>
+                    <span
+                        class="text-[11px] font-black text-slate-700 uppercase tracking-[0.6em] mb-3 leading-none italic">MISSION_01</span>
+                </div>
+                <div class="h-[1px] w-full bg-white/5 relative">
+                    <div class="absolute top-0 left-0 h-[1px] w-32 bg-indigo-600"></div>
+                </div>
+            </header>
+
+            <div id="exercise-stack" class="space-y-8">
+                <!-- Exercises injected here -->
+            </div>
+
+            <button id="final-init" onclick="completeSession()" disabled
+                class="w-full py-10 bg-white/5 border border-white/10 rounded-[3rem] font-black text-xs uppercase tracking-[0.7em] text-slate-700 transition-all cursor-not-allowed italic">
+                SEAL OPERATIONAL RECORD
+            </button>
         </section>
 
-        <button onclick="workoutFinished()"
-            class="w-full py-5 bg-indigo-600 rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl shadow-indigo-600/20 active:scale-95 transition-all">
-            Complete Workout
-        </button>
+        <!-- Tab 2: Intelligence -->
+        <section id="view-stats" class="hidden space-y-12">
+            <h2 class="text-6xl font-black heading-font italic uppercase tracking-tighter text-glow italic">INTELLIGENCE
+            </h2>
+            <div id="history-log" class="space-y-6"></div>
+        </section>
 
-        <!-- Locked Sections -->
-        <div class="mt-12 space-y-6 opacity-30 pointer-events-none">
-            <h3 class="text-xs font-black text-gray-400 uppercase tracking-widest">Premium Insights</h3>
-            <div class="glass-card p-6 rounded-[2rem] border border-white/10 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-xl">🥗</div>
-                    <div>
-                        <p class="font-bold">Meal Plan: Anti-Inflammatory</p>
-                        <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Locked</p>
-                    </div>
-                </div>
+        <!-- Tab 3: Roadmap -->
+        <section id="view-plans" class="hidden space-y-12">
+            <h2 class="text-6xl font-black heading-font italic uppercase tracking-tighter italic">ROADMAP</h2>
+            <div class="premium-glass p-12 rounded-[4rem] border-l-8 border-indigo-600">
+                <p class="text-[11px] font-black uppercase tracking-[0.6em] text-indigo-500 mb-6">Phase 01:
+                    Stabilization</p>
+                <p class="text-lg font-bold text-slate-400 leading-relaxed uppercase italic tracking-tighter">Eliminate
+                    movement leakage. Reclaim joint integrity. Neural-Hardening through absolute mechanical control.</p>
             </div>
-        </div>
+        </section>
     </main>
 
-    <!-- Navigation Bar -->
-    <nav
-        class="fixed bottom-0 left-0 right-0 bg-black/80 backdrop-blur-3xl border-t border-white/5 px-8 py-5 flex items-center justify-between z-40 max-w-xl mx-auto rounded-t-[2rem]">
-        <div class="flex flex-col items-center gap-1 text-indigo-500">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
-            </svg>
-            <span class="text-[9px] font-bold uppercase tracking-widest">Coach</span>
-        </div>
-        <div onclick="showUpgradeModal()" class="flex flex-col items-center gap-1 text-gray-500">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2m0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            <span class="text-[9px] font-bold uppercase tracking-widest">Stats</span>
-        </div>
-        <div onclick="showUpgradeModal()" class="flex flex-col items-center gap-1 text-gray-500">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-            <span class="text-[9px] font-bold uppercase tracking-widest">Plans</span>
+    <!-- CONTROL CONSOLE -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 nav-fixed px-14 pt-10 pb-16 max-w-xl mx-auto rounded-t-[5.5rem]">
+        <div class="flex justify-between items-center">
+            <button onclick="switchTab('coach')" id="tab-coach"
+                class="flex flex-col items-center gap-4 transition-all text-indigo-500">
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                </svg>
+                <span class="text-[11px] font-black uppercase tracking-[0.4em]">BASE</span>
+            </button>
+            <button onclick="switchTab('stats')" id="tab-stats"
+                class="flex flex-col items-center gap-4 transition-all text-slate-700">
+                <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2m0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                <span class="text-[11px] font-black uppercase tracking-[0.4em]">INTEL</span>
+            </button>
+            <button onclick="switchTab('plans')" id="tab-plans"
+                class="flex flex-col items-center gap-4 transition-all text-slate-700">
+                <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span class="text-[11px] font-black uppercase tracking-[0.4em]">PLANS</span>
+            </button>
         </div>
     </nav>
 
-    <!-- Readiness Check Modal -->
-    <div id="readiness-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/95">
-        <div class="glass-card w-full max-w-md rounded-[3rem] p-10 border border-white/10 shadow-2xl">
-            <h2 class="text-3xl font-black mb-8 heading-font text-white uppercase italic tracking-tighter">Morning CNS
-                Briefing</h2>
-            <div class="space-y-8 mb-10">
-                <div class="space-y-4">
-                    <div class="flex justify-between text-[10px] font-black uppercase text-gray-500 tracking-widest">
-                        <span>Sleep Quality</span>
-                        <span id="sleep-val">80%</span>
+    <!-- DOSSIER OVERLAY -->
+    <div id="dossier-overlay" class="fixed inset-0 z-[110] hidden premium-glass overflow-y-auto">
+        <div class="min-h-screen flex flex-col pt-36 pb-56 px-12">
+            <div class="max-w-xl mx-auto w-full space-y-20">
+                <div class="aspect-square form-stage shadow-2xl relative">
+                    <img id="dossier-img" class="form-img" alt="Personnel Guidance">
+                    <video id="dossier-video" class="form-video hidden" loop muted playsinline>
+                        <source id="video-source" src="" type="video/mp4">
+                    </video>
+
+                    <button onclick="toggleVisual()"
+                        class="absolute bottom-8 right-8 w-16 h-16 premium-glass rounded-full flex items-center justify-center border-white/20 hover:scale-110 active:scale-90 transition-all">
+                        <svg id="v-icon-play" class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                        <svg id="v-icon-stop" class="w-7 h-7 text-white hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 6h12v12H6z" />
+                        </svg>
+                    </button>
+
+                    <div
+                        class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black via-black/10 to-transparent">
                     </div>
-                    <input type="range" min="0" max="100" value="80" class="slider-custom"
-                        oninput="updateReadinessUI('sleep', this.value)">
                 </div>
-                <div class="space-y-4">
-                    <div class="flex justify-between text-[10px] font-black uppercase text-gray-500 tracking-widest">
-                        <span>Joint Soreness</span>
-                        <span id="sore-val">20%</span>
+                <div class="space-y-16 px-2">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 id="dossier-name"
+                                class="text-7xl font-black heading-font italic uppercase tracking-tighter mb-4 text-glow leading-none italic">
+                                PUSHUP</h2>
+                            <p id="dossier-load"
+                                class="text-[12px] font-black uppercase tracking-[0.8em] text-slate-600 italic">3 Sets x
+                                12 Reps</p>
+                        </div>
+                        <div class="text-right">
+                            <span
+                                class="text-[9px] font-black text-indigo-500 uppercase tracking-[0.4em] block mb-2">COACH_SIGNAL</span>
+                            <div class="flex items-center gap-2 justify-end">
+                                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                <span
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">HEYGEN_ONLINE</span>
+                            </div>
+                        </div>
                     </div>
-                    <input type="range" min="0" max="100" value="20" class="slider-custom"
-                        oninput="updateReadinessUI('sore', this.value)">
-                </div>
-                <div class="space-y-4">
-                    <div class="flex justify-between text-[10px] font-black uppercase text-gray-500 tracking-widest">
-                        <span>Mental Drive</span>
-                        <span id="drive-val">90%</span>
+                    <div class="space-y-12">
+                        <h4
+                            class="text-[11px] font-black text-indigo-500 uppercase tracking-[0.8em] border-b border-indigo-500/10 pb-8 italic font-bold">
+                            FORM INTELLIGENCE</h4>
+                        <ul id="dossier-cues" class="space-y-10">
+                            <li class="flex items-start gap-8">
+                                <div class="w-3.5 h-3.5 rounded-full bg-indigo-600 mt-2.5 shadow-[0_0_25px_#6366f1]"></div>
+                                <p class="text-3xl font-black text-slate-300 italic leading-tight uppercase font-semibold opacity-90">
+                                    "Maintain a straight line from your head to your heels."
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-8">
+                                <div class="w-3.5 h-3.5 rounded-full bg-indigo-600 mt-2.5 shadow-[0_0_25px_#6366f1]"></div>
+                                <p class="text-3xl font-black text-slate-300 italic leading-tight uppercase font-semibold opacity-90">
+                                    "Knees must remain off the ground for stability."
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-8">
+                                <div class="w-3.5 h-3.5 rounded-full bg-indigo-600 mt-2.5 shadow-[0_0_25px_#6366f1]"></div>
+                                <p class="text-3xl font-black text-slate-300 italic leading-tight uppercase font-semibold opacity-90">
+                                    "Drive your belly button towards the spine during upward motion."
+                                </p>
+                            </li>
+                        </ul>
                     </div>
-                    <input type="range" min="0" max="100" value="90" class="slider-custom"
-                        oninput="updateReadinessUI('drive', this.value)">
                 </div>
+                <button onclick="closeDossier()"
+                    class="w-full py-10 cta-gradient rounded-[3.8rem] font-black uppercase tracking-[0.6em] text-xs shadow-2xl text-white italic">SYNCHRONIZE
+                    MISSION</button>
             </div>
-            <button onclick="calculateRealReadiness()"
-                class="w-full py-6 bg-indigo-600 rounded-2.5xl font-extrabold text-lg uppercase tracking-widest shadow-2xl shadow-indigo-600/50 hover:scale-[1.02] active:scale-95 transition-all">
-                Generate Score
-            </button>
         </div>
     </div>
 
-    <!-- Upgrade Modal -->
-    <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/90">
-        <div class="glass-card w-full max-w-md rounded-[3rem] p-10 border border-white/10 relative shadow-2xl">
-            <button onclick="hideUpgradeModal()"
-                class="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-all"><svg
-                    class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg></button>
-            <div class="text-center mb-8">
-                <div
-                    class="w-20 h-20 bg-indigo-600 rounded-[2rem] flex items-center justify-center text-4xl mx-auto mb-6 shadow-2xl shadow-indigo-600/40">
-                    🚀</div>
-                <h2 class="text-4xl font-black mb-2 heading-font text-white">Elite Access</h2>
-                <p class="text-gray-400 font-medium leading-relaxed">Unlock the full 90-day blueprint. Built for your
-                    joint longevity.</p>
+    <!-- READINESS MODAL -->
+    <div id="readiness-modal"
+        class="fixed inset-0 z-[120] premium-glass flex items-center justify-center p-14 transition-all duration-1000">
+        <div class="w-full max-w-sm space-y-16">
+            <header class="text-center">
+                <h2 class="text-7xl font-black heading-font italic uppercase tracking-tighter text-glow italic mb-6">
+                    PULSE</h2>
+                <p class="text-[11px] font-black uppercase tracking-[0.8em] text-slate-500 font-bold">Log Personnel
+                    Status</p>
+            </header>
+            <div class="space-y-14">
+                <div class="space-y-8">
+                    <div
+                        class="flex justify-between text-[11px] font-black uppercase text-slate-600 tracking-[0.4em] italic font-bold">
+                        <span>RECOVERY</span><span id="val-sleep" class="text-white">80%</span>
+                    </div>
+                    <input type="range" oninput="updateHUD('sleep', this.value)" value="80">
+                </div>
+                <div class="space-y-8">
+                    <div
+                        class="flex justify-between text-[11px] font-black uppercase text-slate-600 tracking-[0.4em] italic font-bold">
+                        <span>FATIGUE</span><span id="val-sore" class="text-white">20%</span>
+                    </div>
+                    <input type="range" oninput="updateHUD('sore', this.value)" value="20">
+                </div>
+                <div class="space-y-8">
+                    <div
+                        class="flex justify-between text-[11px] font-black uppercase text-slate-600 tracking-[0.4em] italic font-bold">
+                        <span>VOLITION</span><span id="val-drive" class="text-white">90%</span>
+                    </div>
+                    <input type="range" oninput="updateHUD('drive', this.value)" value="90">
+                </div>
             </div>
-            <button id="stripe-checkout"
-                class="w-full py-6 bg-indigo-600 rounded-2.5xl font-extrabold text-lg uppercase tracking-widest shadow-2xl shadow-indigo-600/50 hover:scale-[1.02] active:scale-95 transition-all">Upgrade
-                for $49</button>
+            <button onclick="generatePlan()"
+                class="w-full py-10 cta-gradient rounded-[3rem] font-black text-xl uppercase tracking-[0.6em] shadow-2xl text-white italic">ENGAGE
+                PROTOCOL</button>
         </div>
     </div>
 
     <script>
-        const exercises = [
-            { id: 1, name: "Tempo Pushups", detail: "3 sets x 12 reps (3s eccentric)", impact: 6, icon: "💪", silkAlt: { name: "Wall Slides (Shoulder Pack)", detail: "3 sets x 15 reps", icon: "👐" } },
-            { id: 2, name: "Explosive Squat Jumps", detail: "3 sets x 10 reps", impact: 9, icon: "⚡", silkAlt: { name: "Paused Isometric Squat", detail: "3 sets x 45s hold", icon: "🧘" } },
-            { id: 3, name: "Scapular Shrugs", detail: "3 sets x 15 reps", impact: 2, icon: "🦴", silkAlt: null }
+        const missionStack = [
+            { id: 1, name: "Tempo Pushups", load: "3 Sets x 12 Reps", icon: "💪", impact: "ELITE", img: "assets/pushup.png", video: "assets/pushup.mp4", cues: ["Rigid Plank Integrity", "Nose to floor - 3s eccentric", "Lock lats down & back"] },
+            { id: 2, name: "Shoulder Restore", load: "3 Sets x 15 Reps", icon: "🧘", impact: "SILK", img: "assets/shoulder.png", video: "assets/shoulder.mp4", cues: ["Wrists pinned to vertical wall", "Neutral ribcage position", "Slow, nasal-timed rhythm"] },
+            { id: 3, name: "Explosive Squat", load: "3 Sets x 10 Reps", icon: "⚡", impact: "PEAK", img: "assets/squat.png", video: "assets/squat.mp4", cues: ["Triple extension focus", "Silent landing mechanics", "Reset torque every rep"] }
         ];
 
-        let state = { sleep: 80, sore: 20, drive: 90, silkMode: false, score: 0 };
+        let state = { sleep: 80, sore: 20, drive: 90, score: 0, completions: [], history: JSON.parse(localStorage.getItem('iron_v14_history') || '[]') };
+        let visualMode = 'img'; // 'img' or 'video'
 
-        function updateReadinessUI(key, val) {
+        function updateHUD(key, val) {
             state[key] = parseInt(val);
-            document.getElementById(`${key}-val`).innerText = `${val}%`;
+            document.getElementById(`val-${key}`).innerText = `${val}%`;
         }
 
-        function calculateRealReadiness() {
-            // Real CNS Formula: (Sleep + Drive - Sore) / 2
-            const rawScore = (state.sleep + state.drive - state.sore) / 1.8;
-            state.score = Math.min(100, Math.max(0, Math.round(rawScore)));
-
-            document.getElementById('readiness-overlay').classList.add('hidden');
-            document.getElementById('readiness-score text').innerText = state.score + '%';
-
-            const indicator = document.getElementById('readiness-indicator');
-            if (state.score < 50) {
-                indicator.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
-                if (!state.silkMode) toggleJointMode(); // Force Silk Mode if CNS is fried
-            } else if (state.score < 75) {
-                indicator.className = "w-2 h-2 rounded-full bg-amber-500";
-            } else {
-                indicator.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-            }
-            renderExercises();
+        function generatePlan() {
+            const raw = (state.sleep + state.drive - state.sore) / 1.7;
+            state.score = Math.min(100, Math.max(0, Math.round(raw)));
+            state.history.unshift({ score: state.score, date: new Date().toLocaleDateString() });
+            localStorage.setItem('iron_v14_history', JSON.stringify(state.history.slice(0, 5)));
+            document.getElementById('hud-score').innerText = state.score + '%';
+            document.getElementById('readiness-modal').style.transform = 'translateY(-100%)';
+            const dot = document.getElementById('status-dot');
+            dot.className = state.score < 55 ? 'w-3 h-3 rounded-full bg-rose-600 animate-pulse' : 'w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_20px_#10b981]';
+            renderDeck();
         }
 
-        function renderExercises() {
-            const list = document.getElementById('workout-list');
-            list.innerHTML = '';
-            exercises.forEach(ex => {
-                const current = (state.silkMode && ex.silkAlt) ? ex.silkAlt : ex;
-                const impactTag = state.silkMode ? '<span class="intensity-tag tag-low">Silk-Smooth</span>' : (ex.impact > 7 ? '<span class="intensity-tag tag-high">High Impact</span>' : '<span class="intensity-tag tag-low">Safe</span>');
-                list.innerHTML += `
-                    <div class="glass-card p-5 rounded-[2rem] border transition-all ${state.silkMode && ex.silkAlt ? 'silk-border bg-emerald-500/5' : 'border-white/5'}">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-xl">${current.icon}</div>
-                                <div><div class="flex items-center gap-2"><p class="font-bold text-white">${current.name}</p>${impactTag}</div><p class="text-xs text-gray-500">${current.detail}</p></div>
+        function renderDeck() {
+            const stack = document.getElementById('exercise-stack');
+            stack.innerHTML = missionStack.map(ex => `
+                <div class="premium-glass p-9 rounded-[4rem] transition-all hover:bg-white/[0.04] active:scale-[0.98] group cursor-pointer border-white/[0.03]" onclick="openDossier(${ex.id})">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-8">
+                            <div class="w-24 h-24 bg-white/5 rounded-[2.2rem] flex items-center justify-center text-5xl shadow-inner group-hover:bg-indigo-600/30 transition-all font-bold">${ex.icon}</div>
+                            <div>
+                                <h4 class="text-3xl font-black italic uppercase italic tracking-tighter mb-2 italic leading-none opacity-90">${ex.name}</h4>
+                                <p class="text-[11px] font-black uppercase tracking-[0.5em] text-slate-600 font-bold">${ex.load} • [${ex.impact}]</p>
                             </div>
-                            <input type="checkbox" class="w-6 h-6 rounded-full bg-transparent border-2 border-indigo-500 checked:bg-indigo-500 appearance-none transition-all cursor-pointer">
                         </div>
-                    </div>`;
-            });
+                        <input type="checkbox" onchange="toggleEx(${ex.id}, event)" class="w-12 h-12 rounded-full border-2 border-white/5 checked:bg-indigo-600 checked:border-indigo-600 appearance-none transition-all cursor-pointer shadow-3xl">
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function toggleJointMode() {
-            state.silkMode = !state.silkMode;
-            const btn = document.getElementById('joint-mode-btn');
-            const phase = document.getElementById('phase-desc');
-            if (state.silkMode) {
-                btn.innerHTML = 'JOINT MODE: ACTIVE ✅';
-                btn.classList.add('bg-emerald-500/10', 'border-emerald-500/50', 'text-emerald-400');
-                phase.innerHTML = 'Current Phase: <strong>RECOVERY FLOW (Silk Mode)</strong>';
+        function openDossier(id) {
+            const ex = missionStack.find(e => e.id === id);
+            const img = document.getElementById('dossier-img');
+            const video = document.getElementById('dossier-video');
+
+            img.src = ex.img;
+            video.src = ex.video;
+            video.load();
+
+            visualMode = 'img';
+            img.classList.remove('hidden');
+            video.classList.add('hidden');
+            document.getElementById('v-icon-play').classList.remove('hidden');
+            document.getElementById('v-icon-stop').classList.add('hidden');
+
+            document.getElementById('dossier-name').innerText = ex.name;
+            document.getElementById('dossier-load').innerText = ex.load;
+            document.getElementById('dossier-cues').innerHTML = ex.cues.map(c => `
+                <li class="flex items-start gap-8">
+                    <div class="w-3.5 h-3.5 rounded-full bg-indigo-600 mt-2.5 shadow-[0_0_25px_#6366f1]"></div>
+                    <p class="text-3xl font-black text-slate-300 italic leading-tight uppercase font-semibold opacity-90">"${c}"</p>
+                </li>
+            `).join('');
+            document.getElementById('dossier-overlay').classList.replace('hidden', 'flex');
+        }
+
+        function toggleVisual() {
+            const img = document.getElementById('dossier-img');
+            const video = document.getElementById('dossier-video');
+            const playIcon = document.getElementById('v-icon-play');
+            const stopIcon = document.getElementById('v-icon-stop');
+
+            if (visualMode === 'img') {
+                visualMode = 'video';
+                img.classList.add('hidden');
+                video.classList.remove('hidden');
+                video.play();
+                playIcon.classList.add('hidden');
+                stopIcon.classList.remove('hidden');
             } else {
-                btn.innerHTML = 'JOINT STIFF?';
-                btn.classList.remove('bg-emerald-500/10', 'border-emerald-500/50', 'text-emerald-400');
-                phase.innerText = 'Current Phase: Phase 1 • Joint Stabilization';
+                visualMode = 'img';
+                img.classList.remove('hidden');
+                video.classList.add('hidden');
+                video.pause();
+                playIcon.classList.remove('hidden');
+                stopIcon.classList.add('hidden');
             }
-            renderExercises();
         }
 
-        function showReadinessCheck() { document.getElementById('readiness-overlay').classList.remove('hidden'); }
-        function showUpgradeModal() { document.getElementById('modal-overlay').classList.replace('hidden', 'flex'); }
-        function hideUpgradeModal() { document.getElementById('modal-overlay').classList.replace('flex', 'hidden'); }
-        function workoutFinished() { alert('🔥 Masterpiece session, Chief. Day 1 complete.'); showUpgradeModal(); }
+        function closeDossier() { document.getElementById('dossier-overlay').classList.replace('flex', 'hidden'); }
 
-        document.getElementById('stripe-checkout').addEventListener('click', function () {
-            this.innerHTML = '<span class="animate-pulse">Connecting with Stripe...</span>';
-            // Intentionally simulating the Stripe flow for presentation
-            setTimeout(() => {
-                alert('💳 Simulating Stripe session: Secure checkout interface...');
-                // Here you'd normally redirect to your actual Stripe checkout session
-                this.innerHTML = 'Upgrade for $49';  // Reset button text after mock
-            }, 1200);
-        });
-        renderExercises();
+        function toggleEx(id, e) {
+            e.stopPropagation();
+            if (state.completions.includes(id)) state.completions = state.completions.filter(i => i !== id);
+            else state.completions.push(id);
+            const btn = document.getElementById('final-init');
+            if (state.completions.length === missionStack.length) {
+                btn.disabled = false;
+                btn.className = "w-full py-10 cta-gradient text-white rounded-[3.5rem] font-black text-xs uppercase tracking-[0.7em] shadow-2xl hover:scale-[1.02] active:scale-95 transition-all italic";
+                btn.innerText = "MISSION OBJECTIVE REACHED";
+            } else {
+                btn.disabled = true;
+                btn.className = "w-full py-10 bg-white/5 border border-white/10 rounded-[3.5rem] font-black text-xs uppercase tracking-[0.7em] text-slate-700 transition-all cursor-not-allowed italic text-glow";
+                btn.innerText = "SEAL OPERATIONAL RECORD";
+            }
+        }
+
+        function switchTab(tabId) {
+            ['coach', 'stats', 'plans'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).classList.add('text-slate-700');
+                document.getElementById(`tab-${t}`).classList.remove('text-indigo-500');
+            });
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('text-indigo-500');
+            if (tabId === 'stats') renderStats();
+        }
+
+        function renderStats() {
+            const log = document.getElementById('history-log');
+            if (state.history.length === 0) return;
+            log.innerHTML = state.history.map(h => `
+                <div class="premium-glass p-11 rounded-[4.5rem] border border-white/5 flex justify-between items-center mb-6">
+                    <span class="text-[12px] font-black uppercase tracking-[0.7em] text-slate-600 font-bold italic">${h.date}</span>
+                    <span class="text-5xl font-black italic uppercase tracking-tighter text-glow text-white italic">${h.score}%</span>
+                </div>
+            `).join('');
+        }
+
+        function openReadiness() { document.getElementById('readiness-modal').style.transform = 'translateY(0)'; }
+        function completeSession() { alert('🔥 BIOMETRICS SYNCHRONIZED. Operational window closed.'); switchTab('stats'); }
+        window.onload = () => { renderDeck(); if (state.history.length > 0) document.getElementById('hud-score').innerText = state.history[0].score + '%'; };
     </script>
 </body>
 
